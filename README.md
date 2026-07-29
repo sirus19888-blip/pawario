@@ -99,8 +99,3 @@ Content strings live with their data (`Localised` bundles keyed by language),
 UI chrome lives in `src/i18n/`. Adding a language means adding one file in
 `src/i18n/`, one entry in `src/i18n/types.ts`, and one key per `Localised`
 bundle — TypeScript will list every place you missed.
-
-## Previous contents
-
-This repository previously held a browser game. It has been replaced by this
-application; the game remains in the git history at commit `dd305f0`.
