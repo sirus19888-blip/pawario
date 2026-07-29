@@ -6,7 +6,9 @@
   "description": "Da Nang travel companion - transport, eSIM and arrival hub in 4 languages",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/verify-photos.mjs",
     "build": "tsc -b && vite build",
+    "verify-photos": "node scripts/verify-photos.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "fetch-photos": "node scripts/fetch-photos.mjs"
