@@ -24,8 +24,13 @@ export interface PhotoCredit {
   licenseUrl: string;
   /** Commons file description page — the required link back. */
   sourceUrl: string;
-  width: number;
-  height: number;
+  /**
+   * Intrinsic size, used to reserve layout space. Optional because a manifest
+   * written by hand from a credits list does not know it — better to omit the
+   * attributes than to invent numbers.
+   */
+  width?: number;
+  height?: number;
   /**
    * CSS object-position, for photos whose subject is not centred — a portrait
    * shot of a tall statue needs '50% 30%' or it crops to the robe. Omitted

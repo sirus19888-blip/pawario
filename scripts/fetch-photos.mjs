@@ -64,10 +64,10 @@ const LICENSE_URLS = {
  * Anything left empty falls back to the QUERIES search below.
  */
 const FILES = {
-  'hai-van-pass': '',
-  'my-khe-beach': '',
-  'dragon-bridge': '',
-  'han-market': '',
+  'hai-van-pass': 'File:Hai Van Pass ocean view.jpg',
+  'my-khe-beach': 'File:My Khe Beach 5.jpg',
+  'dragon-bridge': 'File:Dragon Bridge at night (Danang) - DSC02093.JPG',
+  'han-market': 'File:Han Market - Da Nang, Vietnam - DSC02375.JPG',
 
   // The other five places keep their illustration on purpose — a mediocre photo
   // reads worse than deliberate artwork, and a half-cropped one reads worse

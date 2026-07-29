@@ -8,10 +8,10 @@ wraz z powodem odrzucenia każdego z pozostałych.
 
 | Miejsce | Zdjęcie | Powód |
 |---|---|---|
-| Przełęcz Hải Vân | ✅ zatwierdzone | serpentyna + wybrzeże + bunkier, poziome |
-| Plaża Mỹ Khê | ✅ zatwierdzone | łuk plaży, panorama, Sơn Trà w tle |
-| Most Smoczy | ✅ zatwierdzone | noc, pełna rozpiętość, odbicie |
-| Targ Hàn | ✅ zatwierdzone | wnętrze hali, stoiska, ruch |
+| Przełęcz Hải Vân | ✅ Tuabiht Rellahcs, CC BY 2.0 | serpentyna + wybrzeże + bunkier, poziome |
+| Plaża Mỹ Khê | ✅ Christophe95, CC BY-SA 4.0 | łuk plaży, panorama, Sơn Trà w tle |
+| Most Smoczy | ✅ Daderot, CC0 1.0 | noc, pełna rozpiętość, odbicie |
+| Targ Hàn | ✅ Daderot, CC0 1.0 | wnętrze hali, stoiska, ruch |
 | Złoty Most | ilustracja | nie jest to ujęcie „dwie dłonie", stacja kolejki w kadrze |
 | Góry Marmurowe | ilustracja | zbyt ciemne, otwór ze światłem przy krawędzi kadru |
 | Hội An | ilustracja | pionowe — po przycięciu na poziom awansuje od ręki |
@@ -20,6 +20,22 @@ wraz z powodem odrzucenia każdego z pozostałych.
 
 Zasada: **przeciętne zdjęcie wygląda gorzej niż świadoma ilustracja**, a zdjęcie
 źle przycięte wygląda gorzej niż jedno i drugie.
+
+### Uwaga o ShareAlike (dotyczy Mỹ Khê)
+
+Zdjęcie Mỹ Khê jest na CC BY-SA 4.0, a klauzula ShareAlike obejmuje **utwory
+zależne**. Aplikacja jest tu po bezpiecznej stronie: plik jest serwowany
+**nieprzerobiony**, a kadrowanie do 16:10 / 21:9 robi przeglądarka przez
+`object-fit: cover`. To kadrowanie prezentacyjne — tak jak oglądanie zdjęcia
+w ramce — a nie zapisanie nowej, przyciętej wersji pliku.
+
+Gdybyś kiedyś wypalił kadr na stałe w pliku, powstałby utwór zależny i ta
+konkretna przycięta wersja musiałaby być udostępniona na CC BY-SA 4.0 lub
+licencji zgodnej.
+
+Częste nieporozumienie warte odnotowania: ShareAlike **nie zaraża całej
+aplikacji**. Objęte byłoby wyłącznie przerobione zdjęcie, nie kod ani
+pozostałe treści.
 
 ---
 

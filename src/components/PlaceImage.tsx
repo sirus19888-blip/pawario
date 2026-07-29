@@ -36,8 +36,8 @@ export function PlaceImage({ place, className, eager }: Props) {
       <img
         src={`${import.meta.env.BASE_URL}${photo.file}`}
         alt={tr(place.name)}
-        width={photo.width}
-        height={photo.height}
+        width={photo.width ?? undefined}
+        height={photo.height ?? undefined}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         style={photo.focus ? { objectPosition: photo.focus } : undefined}

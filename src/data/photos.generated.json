@@ -1,4 +1,33 @@
 {
-  "generatedAt": null,
-  "photos": {}
+  "generatedAt": "2026-07-29",
+  "photos": {
+    "hai-van-pass": {
+      "file": "photos/hai-van-pass.jpg",
+      "author": "Tuabiht Rellahcs",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hai_Van_Pass_ocean_view.jpg"
+    },
+    "my-khe-beach": {
+      "file": "photos/my-khe-beach.jpg",
+      "author": "Christophe95",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:My_Khe_Beach_5.jpg"
+    },
+    "dragon-bridge": {
+      "file": "photos/dragon-bridge.jpg",
+      "author": "Daderot",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dragon_Bridge_at_night_(Danang)_-_DSC02093.JPG"
+    },
+    "han-market": {
+      "file": "photos/han-market.jpg",
+      "author": "Daderot",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Han_Market_-_Da_Nang,_Vietnam_-_DSC02375.JPG"
+    }
+  }
 }
