@@ -64,15 +64,25 @@ const LICENSE_URLS = {
  * Anything left empty falls back to the QUERIES search below.
  */
 const FILES = {
-  'golden-bridge': '',
-  'marble-mountains': '',
+  'hai-van-pass': '',
   'my-khe-beach': '',
   'dragon-bridge': '',
-  'son-tra': '',
-  'hoi-an': '',
-  'hai-van-pass': '',
-  'cham-museum': '',
   'han-market': '',
+
+  // The other five places keep their illustration on purpose — a mediocre photo
+  // reads worse than deliberate artwork, and a half-cropped one reads worse
+  // still. Add an entry here when a shot that actually works turns up:
+  //
+  //   golden-bridge     the available shot is not the two-hands view, and the
+  //                     cable-car station crowds the left of the frame
+  //   marble-mountains  too dark to read at card size, and the roof opening
+  //                     that makes the light shaft sits at the frame edge
+  //   hoi-an            portrait; the content is excellent, so a landscape
+  //                     re-crop would promote it immediately
+  //   cham-museum       portrait, flat lighting, blown-out white wall
+  //   son-tra           portrait, and the foreground is filled with close,
+  //                     recognisable faces — a commercial-use problem that
+  //                     cropping cannot fix, since the crop keeps them
 };
 
 /**
@@ -87,7 +97,10 @@ const FILES = {
  * the next regeneration.
  */
 const FOCUS = {
-  // e.g. 'son-tra': '50% 30%',  — hold the upper third, where the statue's head is
+  // Empty: all four selected photos are landscape with a centred subject, so
+  // the default centre crop is correct. Needed the moment a portrait shot is
+  // promoted — e.g. 'hoi-an': '50% 58%' to hold the lantern boat rather than
+  // the black sky above it.
 };
 
 /** Search terms per place id, ordered most- to least-specific. */

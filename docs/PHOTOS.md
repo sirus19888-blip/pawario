@@ -1,5 +1,29 @@
 # Jakie zdjęcia znaleźć
 
+## Stan bieżący
+
+Cztery miejsca mają zatwierdzone zdjęcie, pięć zostaje przy ilustracji
+wektorowej. Selekcja jest zapisana w mapie `FILES` w `scripts/fetch-photos.mjs`
+wraz z powodem odrzucenia każdego z pozostałych.
+
+| Miejsce | Zdjęcie | Powód |
+|---|---|---|
+| Przełęcz Hải Vân | ✅ zatwierdzone | serpentyna + wybrzeże + bunkier, poziome |
+| Plaża Mỹ Khê | ✅ zatwierdzone | łuk plaży, panorama, Sơn Trà w tle |
+| Most Smoczy | ✅ zatwierdzone | noc, pełna rozpiętość, odbicie |
+| Targ Hàn | ✅ zatwierdzone | wnętrze hali, stoiska, ruch |
+| Złoty Most | ilustracja | nie jest to ujęcie „dwie dłonie", stacja kolejki w kadrze |
+| Góry Marmurowe | ilustracja | zbyt ciemne, otwór ze światłem przy krawędzi kadru |
+| Hội An | ilustracja | pionowe — po przycięciu na poziom awansuje od ręki |
+| Muzeum Cham | ilustracja | pionowe, płaskie światło, prześwietlona ściana |
+| Sơn Trà / Pani Budda | ilustracja | pionowe + rozpoznawalne twarze na pierwszym planie |
+
+Zasada: **przeciętne zdjęcie wygląda gorzej niż świadoma ilustracja**, a zdjęcie
+źle przycięte wygląda gorzej niż jedno i drugie.
+
+---
+
+
 Lista dla osoby ręcznie dobierającej zdjęcia. Jeśli chcesz to zrobić
 automatycznie, uruchom `npm run fetch-photos` — skrypt sam przeszuka Wikimedia
 Commons, sam odfiltruje licencje i sam zapisze atrybucję. Ta lista jest po to,
