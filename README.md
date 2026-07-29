@@ -70,6 +70,10 @@ is the attribution record.
 > `upload.wikimedia.org`. If your network blocks them it exits without changing
 > anything and the app keeps using its own artwork.
 
+To hand-pick better shots than the script finds, [`docs/PHOTOS.md`](docs/PHOTOS.md)
+specifies exactly what image each place needs — composition, crop safety, search
+terms — and how to drop them in manually.
+
 ## How the content is kept honest
 
 Every price, fee, phone number and opening time in the app points at an entry in
