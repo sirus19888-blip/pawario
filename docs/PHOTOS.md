@@ -137,8 +137,42 @@ tkaninami, z ludźmi w kadrze (ale nie z twarzami na pierwszym planie).
 
 ## Jak wgrać znalezione zdjęcia
 
-**Wariant A — automatyczny.** Uruchom `npm run fetch-photos` z sieci bez blokad.
-Skrypt pobierze, sprawdzi licencje i zapisze atrybucję sam.
+**Wariant A — automatyczny, zalecany.** Jeśli masz już wybrane konkretne pliki na
+Commons, wklej ich nazwy do mapy `FILES` na górze `scripts/fetch-photos.mjs`:
+
+```js
+const FILES = {
+  'golden-bridge': 'File:Golden Bridge Ba Na Hills.jpg',
+  'my-khe-beach': 'File:My Khe Beach Da Nang.jpg',
+  // ...
+};
+```
+
+Potem `npm run fetch-photos` z sieci bez blokad. Skrypt pobierze dokładnie te
+pliki i **odczyta autora oraz licencję prosto z API Commons** — nic nie
+przepisujesz ręcznie, więc atrybucja nie może się rozjechać z tym, czego licencja
+wymaga. Pola zostawione puste wracają do wyszukiwania po frazach.
+
+Jeśli podany plik ma licencję spoza dozwolonych (np. CC BY-NC), skrypt zgłosi
+błąd zamiast go po cichu pominąć — świadomy wybór wymaga świadomej odmowy.
+
+### Kadrowanie zdjęć pionowych
+
+Zdjęcie pionowe przycięte do 16:10 pokaże poziomy pasek ze **środka** kadru —
+przy wysokim posągu oznacza to szatę bez głowy. Ustaw punkt ostrości w mapie
+`FOCUS` w tym samym pliku:
+
+```js
+const FOCUS = {
+  'son-tra': '50% 30%',   // trzymaj górną część kadru, tam jest głowa
+  'hoi-an': '50% 60%',    // trzymaj łódkę z lampionami, nie czarne niebo
+};
+```
+
+Pierwsza wartość to oś pozioma, druga pionowa; `50% 50%` to środek (domyślne).
+Mniejszy drugi procent = kadr trzyma się góry zdjęcia.
+
+`FOCUS` jest w skrypcie, a nie w JSON-ie, żeby przetrwał regenerację manifestu.
 
 **Wariant B — ręczny.** Wrzuć pliki do `public/photos/` nazwane identyfikatorem
 miejsca (`golden-bridge.jpg`, `marble-mountains.jpg` itd.), a następnie uzupełnij

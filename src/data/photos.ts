@@ -26,6 +26,12 @@ export interface PhotoCredit {
   sourceUrl: string;
   width: number;
   height: number;
+  /**
+   * CSS object-position, for photos whose subject is not centred — a portrait
+   * shot of a tall statue needs '50% 30%' or it crops to the robe. Omitted
+   * means centre, which is right for most landscape photos.
+   */
+  focus?: string;
 }
 
 interface Manifest {

@@ -40,6 +40,7 @@ export function PlaceImage({ place, className, eager }: Props) {
         height={photo.height}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
+        style={photo.focus ? { objectPosition: photo.focus } : undefined}
         onError={() => setFailed(true)}
       />
       <figcaption className="media-credit">

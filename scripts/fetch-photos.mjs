@@ -51,6 +51,45 @@ const LICENSE_URLS = {
   'cc by-sa 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/',
 };
 
+/**
+ * Exact Commons files, when you have already picked one.
+ *
+ * Paste the file title exactly as it appears on the Commons page, including the
+ * "File:" prefix — e.g. 'File:Golden Bridge Ba Na Hills.jpg'. The script then
+ * fetches that specific file and reads its author and licence from the API,
+ * skipping the search entirely. This is the reliable path: no guessing which
+ * image the search meant, and attribution still comes from Commons rather than
+ * being transcribed by hand.
+ *
+ * Anything left empty falls back to the QUERIES search below.
+ */
+const FILES = {
+  'golden-bridge': '',
+  'marble-mountains': '',
+  'my-khe-beach': '',
+  'dragon-bridge': '',
+  'son-tra': '',
+  'hoi-an': '',
+  'hai-van-pass': '',
+  'cham-museum': '',
+  'han-market': '',
+};
+
+/**
+ * Crop focal point, as a CSS object-position value.
+ *
+ * The layout crops every photo to 16:10, 16:11 and 21:9, centring by default.
+ * That is wrong for a portrait shot whose subject is not in the middle — a tall
+ * statue centres onto its robe, losing the head. Naming a focal point here
+ * keeps the subject in frame at every aspect ratio.
+ *
+ * Declared in the script rather than typed into the manifest so it survives
+ * the next regeneration.
+ */
+const FOCUS = {
+  // e.g. 'son-tra': '50% 30%',  — hold the upper third, where the statue's head is
+};
+
 /** Search terms per place id, ordered most- to least-specific. */
 const QUERIES = {
   'golden-bridge': ['Cầu Vàng Golden Bridge Ba Na Hills', 'Golden Bridge Da Nang'],
@@ -88,6 +127,45 @@ function plain(html) {
 
 function licenseOk(name) {
   return Boolean(name) && ALLOWED.some((re) => re.test(name.trim()));
+}
+
+/** Pulls one named Commons file and reads its licence off the API. */
+async function fetchNamedFile(title) {
+  const data = await api({
+    action: 'query',
+    titles: title,
+    prop: 'imageinfo',
+    iiprop: 'url|size|extmetadata',
+    iiurlwidth: 1600,
+  });
+
+  const page = Object.values(data?.query?.pages ?? {})[0];
+  if (!page || page.missing !== undefined) throw new Error(`no such file on Commons: ${title}`);
+
+  const info = page.imageinfo?.[0];
+  const meta = info?.extmetadata;
+  if (!info || !meta) throw new Error(`no image info for ${title}`);
+
+  const license = plain(meta.LicenseShortName?.value);
+  // A named file is an explicit choice, so an unusable licence is an error the
+  // operator needs to see — not something to quietly skip past.
+  if (!licenseOk(license)) {
+    throw new Error(`licence "${license || 'unknown'}" is not usable for ${title}`);
+  }
+
+  return {
+    title: page.title,
+    downloadUrl: info.thumburl ?? info.url,
+    author: plain(meta.Artist?.value) || plain(meta.Credit?.value) || 'Unknown author',
+    license,
+    licenseUrl:
+      plain(meta.LicenseUrl?.value) ||
+      LICENSE_URLS[license.toLowerCase()] ||
+      'https://commons.wikimedia.org/wiki/Commons:Licensing',
+    sourceUrl: info.descriptionurl,
+    width: info.thumbwidth ?? info.width,
+    height: info.thumbheight ?? info.height,
+  };
 }
 
 /** Returns the first acceptable candidate for a search term, or null. */
@@ -147,7 +225,19 @@ async function main() {
 
   for (const [placeId, terms] of Object.entries(QUERIES)) {
     let hit = null;
-    for (const term of terms) {
+
+    const named = FILES[placeId];
+    if (named) {
+      try {
+        hit = await fetchNamedFile(named.startsWith('File:') ? named : `File:${named}`);
+      } catch (err) {
+        console.error(`  ! ${placeId}: ${err.message}`);
+        failures++;
+        continue;
+      }
+    }
+
+    for (const term of hit ? [] : terms) {
       try {
         hit = await findPhoto(term);
       } catch (err) {
@@ -182,6 +272,7 @@ async function main() {
       sourceUrl: hit.sourceUrl,
       width: hit.width,
       height: hit.height,
+      ...(FOCUS[placeId] ? { focus: FOCUS[placeId] } : {}),
     };
     console.log(`  ✓ ${placeId}: ${hit.license} — ${hit.author}`);
   }
