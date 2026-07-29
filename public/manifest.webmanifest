@@ -1,0 +1,20 @@
+{
+  "name": "Da Nang Guide",
+  "short_name": "Da Nang",
+  "description": "Transport, eSIM and arrival help for Da Nang, Vietnam. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7faf9",
+  "theme_color": "#0b3d3b",
+  "categories": ["travel", "navigation"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

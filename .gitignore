@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+.vite/
+
+# Photos are fetched by scripts/fetch-photos.mjs rather than committed, so the
+# repo never carries an image whose licence it did not record. The manifest at
+# src/data/photos.generated.json IS committed — it is the attribution record.
+public/photos/*
+!public/photos/.gitkeep
+tsconfig.tsbuildinfo

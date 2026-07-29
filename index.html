@@ -1,54 +1,26 @@
 <!doctype html>
-<html lang="pl">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pawario</title>
-  <style>
-    html,body{height:100%;margin:0;background:#03060a;color:#f4eadb;font-family:'Courier New',monospace;overflow:hidden}
-    body{display:grid;place-items:center;background:radial-gradient(circle at 50% 15%,#172033,#060a10 52%,#020408)}
-    main{width:min(100vw,960px);padding:12px;display:grid;gap:10px}
-    canvas{width:100%;aspect-ratio:16/9;display:block;image-rendering:pixelated;background:#070b12;border:4px solid #24160d;box-shadow:0 20px 70px #000c,inset 0 0 0 4px #000}
-    .help{text-align:center;font-size:13px;text-shadow:2px 2px #000;color:#eadcc7}
-  </style>
-</head>
-<body>
-<main>
-  <canvas id="game" width="960" height="540"></canvas>
-  <div class="help">Lewo/Prawo: A D albo strzalki | Skok: Spacja / W / Gora | Restart: R</div>
-</main>
-<script>
-const c=document.getElementById('game'),x=c.getContext('2d');x.imageSmoothingEnabled=false;
-const W=960,H=540,HUD=74,G=0.72,world=4200;let cam=0,state='play',start=performance.now(),shake=0;
-const keys=new Set(),tap=new Set();addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!keys.has(k))tap.add(k);keys.add(k);if([' ','arrowup','arrowleft','arrowright'].includes(e.key))e.preventDefault()});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
-const P={x:80,y:380,w:42,h:72,vx:0,vy:0,dir:1,ground:0,lives:3,bottles:0,score:2450,inv:0};
-const solids=[r(0,455,4200,80),r(520,285,78,78),r(598,285,78,78),r(676,285,78,78),r(754,285,78,78),r(832,285,78,78),r(2000,360,180,95),r(2520,380,160,75),r(3200,380,220,75)];
-const blocks=[{x:676,y:285,hit:0,b:0},{x:2320,y:285,hit:0,b:0}];
-let bottles=[[555,218],[660,218],[765,218],[1120,374],[1280,374],[1500,374],[1840,374],[2120,295],[2380,374],[2660,318],[2950,374],[3290,318],[3600,374]].map(p=>({x:p[0],y:p[1],w:28,h:50,got:0,pop:0}));
-let enemies=[en(1040,386,930,1340),en(1600,386,1460,1860),en(2320,386,2210,2480),en(3050,386,2910,3180),en(3650,386,3500,3900)];
-const exit=r(3970,330,120,125),parts=[];
-function r(x,y,w,h){return{x,y,w,h}}function en(x,y,l,rr){return{x,y,w:42,h:69,vx:-1,l,r:rr,alive:1,s:0,spawn:x}}
-function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function reset(){Object.assign(P,{x:80,y:380,w:42,h:72,vx:0,vy:0,dir:1,ground:0,lives:3,bottles:0,score:2450,inv:0});bottles.forEach(b=>{b.got=0;b.pop=0});enemies=enemies.map(e=>en(e.spawn,386,e.l,e.r));blocks.forEach(b=>{b.hit=0;b.b=0});state='play';start=performance.now()}
-function allSolids(){return solids.concat(blocks.map(b=>r(b.x,b.y-b.b*1.4,78,78)))}
-function move(o,dx,dy){o.x+=dx;for(const s of allSolids())if(hit(o,s)){if(dx>0)o.x=s.x-o.w;if(dx<0)o.x=s.x+s.w;o.vx=0}o.y+=dy;o.ground=0;for(const s of allSolids())if(hit(o,s)){if(dy>0){o.y=s.y-o.h;o.vy=0;o.ground=1}if(dy<0){o.y=s.y+s.h;o.vy=.4;hitBlock(s)}}}
-function hitBlock(s){const b=blocks.find(q=>Math.abs(q.x-s.x)<2&&Math.abs(q.y-s.y)<2);if(!b||b.hit)return;b.hit=1;b.b=10;bottles.push({x:b.x+25,y:b.y-62,w:28,h:50,got:0,pop:34});P.bottles++;P.score+=200;burst(b.x+40,b.y,'gold');shake=7}
-function hurt(){if(P.inv>0)return;P.lives--;P.inv=90;shake=14;burst(P.x+20,P.y+30,'hit');if(P.lives<=0)state='lose';else{P.x=Math.max(60,P.x-170);P.y=320;P.vx=0;P.vy=-6}}
-function update(t){if(tap.has('r'))reset();if(state!=='play'){tap.clear();return}const L=keys.has('a')||keys.has('arrowleft'),R=keys.has('d')||keys.has('arrowright'),J=tap.has(' ')||tap.has('w')||tap.has('arrowup');const target=R?4.2:L?-4.2:0;P.vx+=(target-P.vx)*(P.ground?.25:.12);if(Math.abs(P.vx)<.05)P.vx=0;if(P.vx)P.dir=Math.sign(P.vx);if(J&&P.ground){P.vy=-13.8;P.ground=0;burst(P.x+20,P.y+72,'dust')}P.vy=Math.min(15,P.vy+G);move(P,P.vx,0);move(P,0,P.vy);P.x=clamp(P.x,0,world-P.w);if(P.y>620)hurt();if(P.inv>0)P.inv--;blocks.forEach(b=>{if(b.b>0)b.b--});
- for(const e of enemies){if(!e.alive){e.s--;continue}e.x+=e.vx;if(e.x<e.l||e.x+e.w>e.r)e.vx*=-1;if(hit(P,e)&&P.inv<=0){if(P.vy>2&&P.y+P.h-e.y<28){e.alive=0;e.s=35;P.vy=-9;P.score+=500;burst(e.x+20,e.y+55,'hit')}else hurt()}}
- for(const b of bottles){if(b.pop>0){b.y-=1.8;b.pop--}if(!b.got&&hit(P,b)){b.got=1;P.bottles++;P.score+=100;burst(b.x+14,b.y+20,'gold')}}if(hit(P,exit)){state='win';P.score+=Math.max(0,245-Math.floor((t-start)/1000))*10;burst(exit.x+60,exit.y+60,'gold')}for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.life--;if(p.life<=0)parts.splice(i,1)}cam=clamp(P.x-W*.38,0,world-W);tap.clear()}
-function burst(px,py,type){for(let i=0;i<9;i++){const a=Math.random()*6.28,s=Math.random()*2+1;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,g:type==='dust'?.02:.05,life:22+Math.random()*20,type})}}
-function bg(){x.fillStyle='#07101c';x.fillRect(0,HUD,W,H-HUD);for(let i=0;i<18;i++){const bx=i*260-(cam*.25%260);x.fillStyle=i%2?'#101522':'#16101d';x.fillRect(bx,150,180,305);x.fillStyle=['#ff2aa7','#20d8ff','#ff4038','#9d3dff'][i%4];x.fillRect(bx+25,185,100,8);x.fillRect(bx+40,230,70,6);for(let y=265;y<430;y+=42){x.fillStyle='rgba(255,160,60,.22)';x.fillRect(bx+32,y,34,24);x.fillStyle='rgba(255,0,170,.22)';x.fillRect(bx+92,y+5,40,18)}}x.fillStyle='#151a22';x.fillRect(0,430,W,26)}
-function platform(s){if(s.w===78){crate(s.x,s.y,s.w,s.h);return}for(let xx=s.x;xx<s.x+s.w;xx+=32){x.fillStyle=((xx-s.x)/32|0)%2?'#9d342f':'#ded6c8';x.fillRect(xx,s.y,32,16)}x.fillStyle='#22282d';x.fillRect(s.x,s.y+16,s.w,s.h-16);x.strokeStyle='#0b0d10';for(let yy=s.y+22;yy<s.y+s.h;yy+=24){x.beginPath();x.moveTo(s.x,yy);x.lineTo(s.x+s.w,yy);x.stroke()}for(let xx=s.x;xx<s.x+s.w;xx+=58){x.beginPath();x.moveTo(xx,s.y+18);x.lineTo(xx,s.y+s.h);x.stroke()}}
-function crate(px,py,w=76,h=76){x.fillStyle='#b26a27';x.fillRect(px,py,w,h);x.fillStyle='#6b3414';x.fillRect(px+5,py+5,w-10,6);x.fillRect(px+5,py+h-11,w-10,6);x.strokeStyle='#3a1b0d';x.lineWidth=4;x.strokeRect(px+2,py+2,w-4,h-4);x.beginPath();x.moveTo(px+8,py+10);x.lineTo(px+w-10,py+h-12);x.moveTo(px+w-10,py+10);x.lineTo(px+8,py+h-12);x.stroke()}
-function bottle(px,py,sc=1){x.fillStyle='#271509';x.fillRect(px+8*sc,py+5*sc,12*sc,10*sc);x.fillStyle='#7a3e12';x.fillRect(px+5*sc,py+15*sc,18*sc,35*sc);x.fillStyle='#d79a28';x.fillRect(px+8*sc,py+24*sc,12*sc,14*sc);x.fillStyle='#fff4b0';x.fillRect(px+12*sc,py+28*sc,4*sc,5*sc);x.strokeStyle='#2a1307';x.lineWidth=2*sc;x.strokeRect(px+5*sc,py+15*sc,18*sc,35*sc)}
-function hero(px,py,flip){x.save();x.translate(px,py);if(flip)x.scale(-1,1);const run=Math.abs(P.vx)>0.4&&P.ground,step=run&&((performance.now()/140|0)%2);x.fillStyle='#111';x.fillRect(-12,-70,24,22);x.fillStyle='#f1b37b';x.fillRect(-14,-52,28,24);x.fillStyle='#202020';x.fillRect(-18,-58,32,10);x.fillStyle='#6b371d';x.fillRect(9,-48,6,16);x.fillStyle='#69bca0';x.fillRect(-19,-29,38,38);x.fillStyle='#1d6b92';x.fillRect(-16,8,13,30);x.fillRect(4,8,13,30);x.fillStyle='#eee';x.fillRect(-18,36,18,6);x.fillRect(2,36,18,6);x.fillStyle='#48b7ff';x.fillRect(-8,-42,5,5);x.fillRect(7,-42,5,5);if(step){x.fillStyle='#1d6b92';x.fillRect(-23,10,13,25);x.fillRect(8,10,13,25)}x.restore()}
-function enemyDraw(e){if(!e.alive&&e.s<=0)return;x.save();x.translate(e.x+21,e.y+69);if(e.vx<0)x.scale(-1,1);x.fillStyle='#222';x.fillRect(-7,-74,16,12);x.fillStyle='#f1ad72';x.fillRect(-12,-62,24,23);x.fillStyle='#2b1a11';x.fillRect(-16,-70,32,14);x.fillStyle='#a436a2';x.fillRect(-18,-38,36,35);x.fillStyle='#e8b06a';x.fillRect(-15,-3,10,28);x.fillRect(5,-3,10,28);x.fillStyle='#ff62d6';x.fillRect(-14,25,18,5);x.fillRect(4,25,18,5);x.fillStyle='#fff';x.fillRect(-7,-53,4,4);x.fillRect(6,-53,4,4);x.restore()}
-function hud(){const time=Math.max(0,245-Math.floor((performance.now()-start)/1000));x.fillStyle='#050b13';x.fillRect(0,0,W,HUD);x.fillStyle='#19120d';x.fillRect(0,HUD-8,W,8);txt('ZYCIA',74,16,24,'#f6efe4');txt('BUTELKI',235,16,24,'#f6efe4');txt('CZAS',410,16,24,'#f6efe4');txt('POZIOM',560,16,24,'#f6efe4');txt('WYNIK',720,16,24,'#f6efe4');for(let i=0;i<3;i++){x.fillStyle=i<P.lives?'#e32b25':'#0b0f15';x.fillRect(80+i*39,43,26,22);x.fillStyle='#fff';x.fillRect(84+i*39,45,7,5)}bottle(258,35,.65);txt('x '+String(P.bottles).padStart(2,'0'),292,45,25,'#f6efe4');txt(String(time).padStart(3,'0'),454,43,28,'#f6efe4');txt('1 - 1',575,45,26,'#f6efe4');txt(String(P.score).padStart(6,'0'),700,45,30,'#ffc72c')}
-function txt(t,px,py,s,col){x.font='700 '+s+'px Courier New';x.textBaseline='top';x.fillStyle='#000';x.fillText(t,px+3,py+3);x.fillStyle=col;x.fillText(t,px,py)}
-function draw(){x.clearRect(0,0,W,H);const sx=shake?(Math.random()-.5)*shake:0,sy=shake?(Math.random()-.5)*shake:0;if(shake>0)shake-=.8;x.save();x.translate(sx,sy);bg();x.save();x.translate(-cam,0);solids.forEach(platform);blocks.forEach(b=>b.hit?crate(b.x+2,b.y+8-b.b*1.4,74,68):question(b.x,b.y-b.b*1.4));bottles.forEach(b=>{if(!b.got)bottle(b.x,b.y+Math.sin(performance.now()/180+b.x)*3)});enemies.forEach(enemyDraw);hero(P.x+P.w/2,P.y+P.h,P.dir<0);sign(exit.x,exit.y);goal();parts.forEach(p=>{x.fillStyle=p.type==='gold'?'#ffd23c':p.type==='hit'?'#ff4e4e':'#bbb';x.fillRect(p.x,p.y,5,5)});x.restore();x.restore();hud();if(state!=='play'){x.fillStyle='#0009';x.fillRect(0,0,W,H);txt(state==='win'?'WYGRANA!':'KONIEC GRY',330,220,42,state==='win'?'#ffd23c':'#fff');txt('R - restart',390,282,24,'#fff')}}
-function question(px,py){x.fillStyle='#ffc83a';x.fillRect(px,py,78,78);x.strokeStyle='#5b3510';x.lineWidth=5;x.strokeRect(px+3,py+3,72,72);txt('?',px+25,py+10,52,'#fff')}function sign(px,py){x.fillStyle='#ffcf43';x.fillRect(px,py,90,125);x.fillStyle='#fff4a6';x.fillRect(px+18,py+12,54,80)}function goal(){const d=Math.max(0,Math.floor((exit.x-P.x)/48));const gx=P.x+P.w+28,gy=Math.max(HUD+24,P.y-54);txt('CEL '+d,gx,gy,15,'#ffd23c');x.fillStyle='#ff2aa7';x.fillRect(gx-40,gy+7,52,6);x.fillRect(gx-5,gy,16,20)}
-function loop(t){update(t);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
-</script>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Da Nang Guide — transport, eSIM and arrival help in 4 languages</title>
+    <meta
+      name="description"
+      content="Verified prices, airport-to-city transport and eSIM setup for Da Nang, Vietnam. In English, 简体中文, 한국어 and Русский. Works offline."
+    />
+    <meta name="theme-color" content="#0b3d3b" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Da Nang Guide" />
+    <meta
+      property="og:description"
+      content="Land, connect, get moving. Verified transport prices and eSIM setup for Da Nang — in English, Chinese, Korean and Russian."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
